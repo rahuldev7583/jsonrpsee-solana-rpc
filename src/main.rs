@@ -1,22 +1,28 @@
 use anyhow::Ok;
 use jsonrpsee::{RpcModule, server::ServerBuilder, types::Params};
 
-#[tokio::main]
-async fn main() -> anyhow::Result<()> {
-    let mut module = RpcModule::new(());
+use crate::rpc::{module::rpc_module, server::server};
+pub mod rpc;
 
-    module.register_method(
-        "say_hello",
-        |_params: Params, _ctx, _ext| "Hello from jsonrpsee!",
-    )?;
+fn main() -> anyhow::Result<()> {
+    //let mut module = RpcModule::new(());
 
-    let server = ServerBuilder::default().build("127.0.0.1:4000").await?;
+    //module.register_method(
+    //    "say_hello",
+    //    |_params: Params, _ctx, _ext| "Hello from jsonrpsee!",
+    //)?;
 
-    let handle = server.start(module);
+    //let server = ServerBuilder::default().build("127.0.0.1:4000").await?;
 
-    println!("Server is running on 127.0.0.1:4000");
+    //let handle = server.start(module);
 
-    handle.stopped().await;
+    //println!("Server is running on 127.0.0.1:4000");
 
-    Ok(())
+    //handle.stopped().await;
+
+    //Ok(())
+
+    let module = rpc_module()?;
+
+    server(module)
 }
