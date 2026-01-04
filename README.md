@@ -1,4 +1,5 @@
 # jsonrpsee-solana-rpc
+
 A minimal Solana-like JSON-RPC server built with jsonrpsee to understand async RPC internals and migrate Agave RPC from the deprecated jsonrpc_http_server
 
 ## Motivation
@@ -9,7 +10,7 @@ replacement.
 
 This repository:
 
-- Understand **jsonrpsee internals** 
+- Understand **jsonrpsee internals**
 - Build a **Solana-style RPC server** (HTTP + WebSocket)
 - Explore **async handler execution, shared state, and subscriptions**
 - Serve as a **migration reference** for moving Agave RPC to `jsonrpsee`
@@ -57,4 +58,14 @@ This repository:
 - Backpressure-aware subscriptions
 - Graceful shutdown
 
+## Example
 
+```bash
+curl -X POST http://127.0.0.1:4000 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "say_hello"      
+  }'
+```
